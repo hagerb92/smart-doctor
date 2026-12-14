@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>الطبيب الذكي — تجهيز التاريخ المرضي قبل الكشف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="doctor-icon.png" />
+  <link rel="icon" type="image/png" href="doctor-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- بداية الشريط العلوي -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <span class="brand-title">الطبيب الذكي</span>
+          <span class="brand-subtitle">تنظيم الأعراض والتاريخ المرضي قبل الزيارة</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="toggle-doctor-view-btn" class="btn btn-outline">معاينة عرض الطبيب</button>
+      </div>
+    </div>
+  </header>
+  <!-- نهاية الشريط العلوي -->
+
+  <!-- بداية تنبيه السلامة الطبية -->
+  <div class="disclaimer-banner" role="note">
+    <div class="container">
+      <strong>تنبيه طبي مهم:</strong> هذه الأداة مخصصة لتنظيم الأعراض، التحديثات السريعة، وسجل الأدوية المتناولة ومشاركتها بوضوح قبل الكشف؛ وهي <strong>لا تُغني عن التقييم الطبي المباشر</strong> ولا تقدم تشخيصاً أو وصفة علاجية أو اقتراحاً لمسكن أو مضاد حيوي. في الحالات الطارئة أو الخطيرة يُرجى التوجه للطوارئ فوراً.
+    </div>
+  </div>
+  <!-- نهاية تنبيه السلامة الطبية -->
+
+  <main class="container main-container">
+    <!-- بداية الشاشة الترحيبية واختيار القسم أولاً -->
+    <section id="welcome-view" class="card welcome-card">
+      <span class="badge">تجهيز منظم قبل الكشف</span>
+      <h1>اختر القسم المناسب لحالتك ورتّب أعراضك براحتك قبل موعد الطبيب</h1>
+      <p class="lead-text">
+        ابدأ باختيار القسم أو التخصص الذي تحس أنه أقرب لما تشعر به الآن، لتظهر لك أسئلة مخصصة ومساحة هادئة لتدوين تفاصيلك بوضوح — بما في ذلك الحالات الجلدية أو الحساسة التي قد يصعب شرحها مباشرة أمام المرافقين.
+      </p>
+
+      <div class="field-group">
+        <span class="field-label">اختر القسم أو التخصص للبدء:</span>
+        <div id="welcome-specialty-grid" class="specialty-picker-grid"></div>
+      </div>
+
+      <div class="welcome-actions">
+        <button type="button" id="start-intake-btn" class="btn btn-primary btn-lg">ابدأ تجهيز الحالة في هذا القسم</button>
+      </div>
+    </section>
+    <!-- نهاية الشاشة الترحيبية -->
+
+    <!-- بداية شاشة الخطوات -->
+    <section id="intake-view" class="card intake-card is-hidden">
+      <div class="stepper-header">
+        <div class="stepper-meta">
+          <span id="step-indicator">الخطوة 1 من 3</span>
+          <span id="step-percent">33%</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="step-container"></div>
+
+      <div class="stepper-footer">
+        <button type="button" id="back-to-welcome-btn" class="btn btn-ghost">تغيير القسم / الرئيسية</button>
+        <div class="stepper-nav-group">
+          <button type="button" id="prev-step-btn" class="btn btn-outline" disabled>السابق</button>
+          <button type="button" id="next-step-btn" class="btn btn-primary">التالي</button>
+        </div>
+      </div>
+    </section>
+    <!-- نهاية شاشة الخطوات -->
+
+    <!-- بداية شاشة الملخص -->
+    <section id="summary-view" class="card summary-card is-hidden">
+      <div class="summary-top">
+        <span id="summary-mode-badge" class="badge">ملخص منظم للعيادة</span>
+        <h2 id="summary-title">الملخص السريري المنظم قبل الكشف</h2>
+      </div>
+
+      <div id="summary-content" class="summary-body"></div>
+
+      <div class="summary-actions">
+        <button type="button" id="edit-answers-btn" class="btn btn-ghost">تعديل الإجابات</button>
+        <button type="button" id="print-summary-btn" class="btn btn-outline">طباعة / حفظ PDF</button>
+        <button type="button" id="whatsapp-summary-btn" class="btn btn-whatsapp">إرسال عبر واتساب</button>
+        <button type="button" id="copy-summary-btn" class="btn btn-primary">نسخ الملخص</button>
+        <button type="button" id="reset-intake-btn" class="btn btn-ghost">بدء حالة جديدة</button>
+      </div>
+
+      <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+    </section>
+    <!-- نهاية شاشة الملخص -->
+  </main>
+
+  <script src="script.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .register("./sw.js")
+        .then((reg) => {
+          console.log("Service Worker registered:", reg.scope);
+        })
+        .catch((err) => {
+          console.log("Service Worker registration failed:", err);
+        });
+    }
+  </script>
+</body>
+</html>

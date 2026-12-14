@@ -1,0 +1,706 @@
+/* =========================================================
+   1. بداية المتغيرات والتنسيقات العامة (أزرق طبي نيّر)
+   ========================================================= */
+:root {
+  --bg-page: #f0f7fc;
+  --bg-surface: #ffffff;
+  --bg-soft: #e6f2fa;
+  --text-main: #0f2942;
+  --text-muted: #4a6882;
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
+  --border-color: #cde0ee;
+  --alert-bg: #fff5f5;
+  --alert-border: #e53e3e;
+  --alert-text: #822727;
+  --guardrail-bg: #fffbeb;
+  --guardrail-border: #d97706;
+  --guardrail-text: #78350f;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --shadow-soft: 0 8px 24px rgba(2, 132, 199, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Cairo", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.65;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  padding-inline: 18px;
+}
+
+.is-hidden {
+  display: none;
+}
+/* نهاية المتغيرات والتنسيقات العامة */
+
+/* =========================================================
+   2. بداية الشريط العلوي وتنبيه السلامة الطبية
+   ========================================================= */
+.topbar {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 12px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.16);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  display: block;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.brand-subtitle {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.disclaimer-banner {
+  background-color: #dff1fc;
+  border-bottom: 1px solid #bae0f7;
+  padding-block: 10px;
+  font-size: 13px;
+  color: #0b3a5c;
+}
+/* نهاية الشريط العلوي وتنبيه السلامة الطبية */
+
+/* =========================================================
+   3. بداية البطاقات واختيار الأقسام والأزرار
+   ========================================================= */
+.main-container {
+  padding-block: 22px 44px;
+}
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.badge {
+  display: inline-block;
+  background-color: #e0f2fe;
+  color: var(--primary-hover);
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.welcome-card h1 {
+  margin: 12px 0 10px;
+  font-size: clamp(21px, 3.2vw, 29px);
+  line-height: 1.35;
+}
+
+.lead-text {
+  color: var(--text-muted);
+  margin: 0 0 20px;
+  font-size: 14.5px;
+}
+
+.specialty-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.specialty-card-btn {
+  text-align: right;
+  font-family: inherit;
+  background-color: var(--bg-soft);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  cursor: pointer;
+  color: var(--text-main);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.specialty-card-btn:hover {
+  border-color: var(--primary);
+  background-color: #dceffc;
+}
+
+.specialty-card-btn.is-active {
+  background-color: #d7eefa;
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.specialty-card-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--primary-hover);
+}
+
+.specialty-card-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 16px;
+  min-height: 42px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-lg {
+  padding: 12px 22px;
+  font-size: 15px;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary-hover);
+  border-color: var(--primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--bg-soft);
+}
+
+.btn-ghost {
+  background-color: var(--bg-soft);
+  color: var(--text-main);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: #d6e8f5;
+}
+
+.btn-whatsapp {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.btn-whatsapp:hover:not(:disabled) {
+  background-color: #166534;
+}
+/* نهاية البطاقات واختيار الأقسام والأزرار */
+
+/* =========================================================
+   4. بداية شريط التقدم وحقول الإدخال
+   ========================================================= */
+.stepper-header {
+  margin-bottom: 20px;
+}
+
+.stepper-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--bg-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.step-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.step-desc {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.field-group {
+  margin-bottom: 16px;
+}
+
+.field-group label,
+.field-label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.input-control {
+  width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  padding: 10px 12px;
+  min-height: 42px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: var(--text-main);
+}
+
+.input-control:focus {
+  outline: 2px solid rgba(2, 132, 199, 0.25);
+  border-color: var(--primary);
+}
+
+.range-control {
+  width: 100%;
+  accent-color: var(--primary);
+  margin-top: 8px;
+}
+
+.specialty-hint {
+  background-color: var(--bg-soft);
+  border-right: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 13.5px;
+}
+
+.specialty-hint ul {
+  margin: 6px 0 0;
+  padding-right: 18px;
+}
+
+.privacy-note-box {
+  background-color: #e8f5fc;
+  border: 1px solid #b5ddf5;
+  color: #0d3f61;
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-btn {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 7px 13px;
+  min-height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background-color: #ffffff;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.chip-btn.is-selected {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.check-list {
+  display: grid;
+  gap: 8px;
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13.5px;
+}
+
+.red-flag-box {
+  background-color: var(--alert-bg);
+  border: 1px solid var(--alert-border);
+  color: var(--alert-text);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-top: 14px;
+  font-size: 13.5px;
+}
+
+.red-flag-box p {
+  margin: 4px 0 6px;
+}
+
+.red-flag-box ul {
+  margin: 0;
+  padding-right: 18px;
+}
+/* نهاية شريط التقدم وحقول الإدخال */
+
+/* =========================================================
+   5. بداية التحديثات السريعة وسجل الأدوية
+   ========================================================= */
+.updates-box,
+.med-logger-box {
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-top: 18px;
+}
+
+.updates-box h3,
+.med-logger-box h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.updates-subnote {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.updates-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.med-inputs-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1.2fr 1.2fr auto;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.updates-list,
+.med-list,
+.summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.updates-list li,
+.med-list li {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.update-meta {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.remove-med-btn {
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+  background-color: #fff5f5;
+  color: #b91c1c;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.empty-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.safety-guardrail-box {
+  background-color: var(--guardrail-bg);
+  border: 1px solid var(--guardrail-border);
+  color: var(--guardrail-text);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.safety-guardrail-box ul {
+  margin: 6px 0 0;
+  padding-right: 18px;
+}
+/* نهاية التحديثات السريعة وسجل الأدوية */
+
+/* =========================================================
+   6. بداية الملخص وتذييل الخطوات
+   ========================================================= */
+.stepper-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.stepper-nav-group {
+  display: flex;
+  gap: 10px;
+}
+
+.summary-top h2 {
+  margin: 10px 0 14px;
+  font-size: 22px;
+}
+
+.summary-section {
+  border-top: 1px solid var(--border-color);
+  padding-block: 14px;
+}
+
+.summary-section h3 {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  color: var(--primary-hover);
+}
+
+.summary-section p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.summary-list li {
+  background-color: var(--bg-soft);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+}
+
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.copy-feedback {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--primary-hover);
+}
+/* نهاية الملخص وتذييل الخطوات */
+
+/* =========================================================
+   7. بداية الاستجابة للهواتف والطباعة (@media)
+   ========================================================= */
+@media (max-width: 760px) {
+  .specialty-picker-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .card {
+    padding: 18px;
+  }
+
+  .specialty-picker-grid,
+  .form-grid-2,
+  .updates-row,
+  .med-inputs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-actions .btn,
+  .stepper-footer .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* ---------- كسّارات شاشات الموبايل الإضافية ---------- */
+@media (max-width: 480px) {
+  .specialty-picker-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .topbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding-block: 10px;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .summary-actions .btn,
+  .stepper-footer .btn {
+    min-width: 0;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .welcome-card h1 {
+    font-size: 22px;
+  }
+
+  .form-grid-2,
+  .med-inputs-grid,
+  .updates-row {
+    grid-template-columns: 1fr;
+  }
+
+  .stepper-nav-group {
+    flex-direction: column;
+  }
+
+  .stepper-nav-group .btn {
+    width: 100%;
+  }
+}
+
+/* ---------- تحسينات الطباعة (@media print) ---------- */
+@media print {
+  @page {
+    margin: 1cm 1.2cm;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #111827;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  .topbar,
+  .disclaimer-banner,
+  .summary-actions,
+  .btn,
+  #copy-feedback {
+    display: none !important;
+  }
+
+  .main-container {
+    padding: 0;
+  }
+
+  .card,
+  .summary-card {
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    max-width: 100%;
+    page-break-inside: auto;
+  }
+
+  .summary-section,
+  .red-flag-box {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .summary-section h3,
+  .step-title {
+    page-break-after: avoid;
+  }
+}
+/* نهاية الاستجابة للهواتف والطباعة */
